@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تطبيق حروف الجر الإنجليزية | Prepositions</title>
+
+  <style>
+    :root{
+      --navy:#0b2545;
+      --blue:#0ea5e9;
+      --green:#78be20;
+      --orange:#f59e0b;
+      --pink:#d946ef;
+      --purple:#7c3aed;
+      --red:#ef4444;
+      --white:#ffffff;
+      --soft:#f6fbff;
+      --ink:#102a43;
+      --muted:#5b6b7c;
+      --glass:rgba(255,255,255,.82);
+      --shadow:0 24px 55px rgba(8,47,73,.16);
+      --radius:28px;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:"Tajawal","Avenir Arabic","Geeza Pro",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(14,165,233,.20), transparent 28%),
+        radial-gradient(circle at 90% 10%, rgba(120,190,32,.23), transparent 25%),
+        radial-gradient(circle at 85% 78%, rgba(245,158,11,.18), transparent 29%),
+        linear-gradient(135deg,#f7fdff,#f9fff3 48%,#fff8ef);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(11,37,69,.055) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(11,37,69,.055) 1px, transparent 1px);
+      background-size:34px 34px;
+      mask-image:linear-gradient(to bottom,rgba(0,0,0,.4),transparent 75%);
+    }
+
+    .app{
+      width:min(1180px,94%);
+      margin:auto;
+      padding:26px 0 36px;
+      position:relative;
+    }
+
+    .hero{
+      position:relative;
+      border-radius:34px;
+      padding:30px;
+      background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,255,255,.66));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.88);
+      display:grid;
+      grid-template-columns:190px 1fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      width:370px;
+      height:370px;
+      border-radius:50%;
+      background:conic-gradient(from 180deg,var(--blue),var(--green),var(--orange),var(--blue));
+      opacity:.13;
+      left:-120px;
+      top:-110px;
+    }
+
+    .logo-wrap{
+      position:relative;
+      z-index:2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .brand-logo{
+      width:158px;
+      height:158px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 35% 25%,rgba(255,255,255,.95),rgba(255,255,255,.38) 32%,transparent 33%),
+        conic-gradient(from 170deg,#0ea5e9,#78be20,#f59e0b,#7c3aed,#0ea5e9);
+      padding:7px;
+      box-shadow:
+        0 18px 40px rgba(0,0,0,.18),
+        inset 0 0 12px rgba(255,255,255,.92);
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+
+    .brand-logo-inner{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      background:white;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:12px;
+      border:3px solid rgba(11,37,69,.08);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .brand-logo-inner::before{
+      content:"";
+      position:absolute;
+      width:95px;
+      height:95px;
+      border-radius:50%;
+      background:linear-gradient(135deg,rgba(14,165,233,.16),rgba(120,190,32,.16));
+      top:-20px;
+      right:-20px;
+    }
+
+    .logo-mark{
+      direction:ltr;
+      color:var(--navy);
+      font-size:42px;
+      font-weight:1000;
+      line-height:1;
+      letter-spacing:-2px;
+      z-index:1;
+    }
+
+    .logo-text{
+      color:#064e3b;
+      font-size:13px;
+      font-weight:1000;
+      line-height:1.4;
+      z-index:1;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      color:#064e3b;
+      background:rgba(120,190,32,.14);
+      font-weight:900;
+      margin-bottom:12px;
+    }
+
+    h1{
+      margin:0;
+      color:var(--navy);
+      font-size:clamp(30px,5vw,58px);
+      line-height:1.12;
+      letter-spacing:-1px;
+    }
+
+    .subtitle{
+      margin:16px 0 22px;
+      color:#334e68;
+      font-size:clamp(16px,2.1vw,20px);
+      line-height:1.9;
+      max-width:850px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      font-family:inherit;
+      border:0;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .btn{
+      border-radius:18px;
+      padding:13px 18px;
+      font-size:16px;
+      font-weight:1000;
+      color:white;
+      background:linear-gradient(135deg,var(--blue),#2563eb);
+      box-shadow:0 12px 28px rgba(14,165,233,.25);
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 18px 34px rgba(14,165,233,.32);
+    }
+
+    .btn.secondary{
+      background:linear-gradient(135deg,var(--green),#16a34a);
+      box-shadow:0 12px 28px rgba(22,163,74,.22);
+    }
+
+    .btn.orange{
+      background:linear-gradient(135deg,var(--orange),#ea580c);
+      box-shadow:0 12px 28px rgba(234,88,12,.22);
+    }
+
+    .btn.purple{
+      background:linear-gradient(135deg,var(--purple),#4f46e5);
+      box-shadow:0 12px 28px rgba(124,58,237,.22);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:290px 1fr;
+      gap:20px;
+      margin-top:22px;
+    }
+
+    .side{
+      border-radius:var(--radius);
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,.85);
+      box-shadow:var(--shadow);
+      padding:18px;
+      backdrop-filter:blur(14px);
+      height:max-content;
+      position:sticky;
+      top:18px;
+    }
+
+    .side h2{
+      margin:0 0 12px;
+      color:var(--navy);
+      font-size:22px;
+    }
+
+    .search-box{
+      width:100%;
+      border:1px solid rgba(14,165,233,.18);
+      border-radius:17px;
+      background:rgba(255,255,255,.72);
+      padding:12px 13px;
+      margin-bottom:12px;
+      outline:none;
+      font-weight:800;
+      color:var(--navy);
+    }
+
+    .prep-list{
+      display:grid;
+      gap:9px;
+      max-height:650px;
+      overflow:auto;
+      padding-left:4px;
+    }
+
+    .prep-tab{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      border-radius:17px;
+      padding:12px 13px;
+      background:rgba(255,255,255,.76);
+      color:var(--navy);
+      font-weight:1000;
+      border:1px solid rgba(14,165,233,.09);
+      text-align:right;
+    }
+
+    .prep-tab:hover,
+    .prep-tab.active{
+      color:white;
+      transform:translateX(-4px);
+      background:linear-gradient(135deg,var(--tabColor),#0b2545);
+    }
+
+    .prep-tab small{
+      opacity:.9;
+      font-weight:800;
+    }
+
+    .content{
+      display:grid;
+      gap:20px;
+    }
+
+    .card{
+      border-radius:var(--radius);
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,.88);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+      overflow:hidden;
+    }
+
+    .lesson-head{
+      padding:25px;
+      color:white;
+      background:
+        radial-gradient(circle at 10% 20%,rgba(255,255,255,.32),transparent 24%),
+        linear-gradient(135deg,var(--activeColor),#0b2545);
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:center;
+    }
+
+    .lesson-head h2{
+      margin:0;
+      font-size:clamp(42px,8vw,86px);
+      line-height:1;
+      direction:ltr;
+      text-align:left;
+    }
+
+    .meaning{
+      font-size:clamp(18px,3vw,28px);
+      font-weight:1000;
+    }
+
+    .lesson-body{
+      padding:24px;
+      display:grid;
+      gap:18px;
+    }
+
+    .section-title{
+      margin:0 0 10px;
+      color:var(--navy);
+      font-size:22px;
+      font-weight:1000;
+    }
+
+    .rule{
+      border-radius:22px;
+      padding:18px;
+      background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(240,249,255,.76));
+      border:1px solid rgba(14,165,233,.12);
+      line-height:1.9;
+      font-size:18px;
+      font-weight:800;
+    }
+
+    .examples{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+
+    .example{
+      border-radius:22px;
+      padding:16px;
+      background:white;
+      border:1px solid rgba(11,37,69,.08);
+      box-shadow:0 12px 26px rgba(15,23,42,.06);
+      min-height:138px;
+      display:grid;
+      align-content:space-between;
+      gap:10px;
+    }
+
+    .example-en{
+      direction:ltr;
+      text-align:left;
+      color:var(--navy);
+      font-weight:1000;
+      font-size:17px;
+      line-height:1.5;
+    }
+
+    .example-ar{
+      color:#475569;
+      font-weight:800;
+      line-height:1.7;
+    }
+
+    .speak{
+      width:max-content;
+      border-radius:999px;
+      padding:8px 12px;
+      background:rgba(14,165,233,.10);
+      color:#0369a1;
+      font-weight:1000;
+    }
+
+    .tips{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .tip{
+      border-radius:20px;
+      padding:14px;
+      background:rgba(255,255,255,.76);
+      border:1px dashed rgba(11,37,69,.20);
+      line-height:1.8;
+      font-weight:800;
+    }
+
+    .quiz-box{
+      padding:22px;
+      border-top:1px solid rgba(11,37,69,.08);
+      background:rgba(248,250,252,.7);
+    }
+
+    .quiz-question{
+      border-radius:22px;
+      background:white;
+      padding:16px;
+      margin-bottom:14px;
+      border:1px solid rgba(11,37,69,.08);
+      box-shadow:0 10px 24px rgba(15,23,42,.05);
+    }
+
+    .quiz-question h4{
+      margin:0 0 12px;
+      direction:ltr;
+      text-align:left;
+      color:var(--navy);
+      font-size:18px;
+    }
+
+    .answers{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+    }
+
+    .answer-btn{
+      border-radius:15px;
+      padding:11px;
+      background:#f8fafc;
+      color:var(--navy);
+      border:1px solid rgba(11,37,69,.12);
+      font-weight:1000;
+      direction:ltr;
+    }
+
+    .answer-btn:hover{
+      background:#e0f2fe;
+    }
+
+    .answer-btn.correct{
+      background:#dcfce7;
+      color:#166534;
+      border-color:#86efac;
+    }
+
+    .answer-btn.wrong{
+      background:#fee2e2;
+      color:#991b1b;
+      border-color:#fecaca;
+    }
+
+    .result-text{
+      margin-top:10px;
+      font-weight:1000;
+      line-height:1.8;
+    }
+
+    .footer{
+      margin-top:24px;
+      text-align:center;
+      color:var(--navy);
+      border-radius:26px;
+      padding:24px;
+      background:rgba(255,255,255,.62);
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:var(--shadow);
+    }
+
+    .footer .mini-logo{
+      width:86px;
+      height:86px;
+      margin:0 auto 10px;
+      transform:scale(.72);
+      transform-origin:center;
+    }
+
+    .footer p{
+      margin:4px 0;
+      font-weight:1000;
+      line-height:1.8;
+    }
+
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      z-index:50;
+      background:rgba(2,6,23,.55);
+      backdrop-filter:blur(8px);
+      overflow:auto;
+      padding:20px 0;
+    }
+
+    .modal.show{
+      display:block;
+    }
+
+    .modal-inner{
+      width:min(950px,96%);
+      margin:20px auto;
+      border-radius:32px;
+      background:#f8fbff;
+      box-shadow:0 35px 90px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+
+    .modal-head{
+      padding:22px;
+      color:white;
+      background:linear-gradient(135deg,var(--purple),var(--blue));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .modal-head h2{
+      margin:0;
+    }
+
+    .close{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      color:white;
+      background:rgba(255,255,255,.18);
+      font-size:26px;
+      line-height:1;
+    }
+
+    .modal-body{
+      padding:22px;
+    }
+
+    .score-card{
+      border-radius:24px;
+      padding:18px;
+      background:white;
+      border:1px solid rgba(11,37,69,.08);
+      margin-top:16px;
+      text-align:center;
+      font-weight:1000;
+      color:var(--navy);
+      font-size:20px;
+      line-height:1.8;
+    }
+
+    @media(max-width:900px){
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-actions{
+        justify-content:center;
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+      .side{
+        position:relative;
+        top:0;
+      }
+
+      .prep-list{
+        grid-template-columns:repeat(2,1fr);
+        max-height:none;
+      }
+
+      .lesson-head{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .examples,
+      .tips,
+      .answers{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:560px){
+      .app{
+        width:95%;
+        padding-top:14px;
+      }
+
+      .hero{
+        padding:22px 16px;
+      }
+
+      .brand-logo{
+        width:130px;
+        height:130px;
+      }
+
+      .logo-mark{
+        font-size:34px;
+      }
+
+      .logo-text{
+        font-size:11px;
+      }
+
+      .prep-list{
+        grid-template-columns:1fr;
+      }
+
+      .lesson-body,
+      .quiz-box{
+        padding:16px;
+      }
+    }
+
+    @media print{
+      body{
+        background:white;
+      }
+
+      .hero-actions,
+      .side,
+      .quiz-box,
+      .modal,
+      .speak{
+        display:none !important;
+      }
+
+      .app{
+        width:100%;
+        padding:0;
+      }
+
+      .hero,
+      .card,
+      .footer{
+        box-shadow:none;
+        border:1px solid #ddd;
+      }
+
+      .grid{
+        display:block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <section class="hero">
+      <div class="logo-wrap">
+        <div class="brand-logo" aria-label="شعار ملتقى التعليم التفاعلي">
+          <div class="brand-logo-inner">
+            <div class="logo-mark">HF</div>
+            <div class="logo-text">ملتقى التعليم<br>التفاعلي</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="badge">تطبيق تفاعلي شامل لحروف الجر</div>
+        <h1>Prepositions حروف الجر في اللغة الإنجليزية</h1>
+        <p class="subtitle">
+          شرح مبسط لكل حرف جر، أمثلة مقروءة صوتيًا، تدريب مباشر، واختبار شامل يساعد الطالبة على التمييز بين حروف الجر بطريقة ممتعة وواضحة.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn" onclick="scrollToLessons()">ابدئي الشرح</button>
+          <button class="btn secondary" onclick="openFullQuiz()">اختبار شامل</button>
+          <button class="btn orange" onclick="speakArabicIntro()">استماع للمقدمة</button>
+          <button class="btn purple" onclick="window.print()">طباعة الملخص</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <aside class="side">
+        <h2>اختاري حرف الجر</h2>
+        <input class="search-box" id="searchInput" placeholder="ابحثي عن حرف الجر..." oninput="renderTabs()" />
+        <div id="prepList" class="prep-list"></div>
+      </aside>
+
+      <section class="content" id="lessons">
+        <article class="card" id="lessonCard"></article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="brand-logo mini-logo" aria-label="شعار ملتقى التعليم التفاعلي">
+        <div class="brand-logo-inner">
+          <div class="logo-mark">HF</div>
+          <div class="logo-text">ملتقى التعليم<br>التفاعلي</div>
+        </div>
+      </div>
+      <p>أ/ فاطمة هزازي</p>
+      <p>ملتقى التعليم التفاعلي</p>
+      <p>ملتقى معلمي ومعلمات الرياضيات</p>
+    </footer>
+  </div>
+
+  <div class="modal" id="fullQuizModal">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2>الاختبار الشامل لحروف الجر</h2>
+        <button class="close" onclick="closeFullQuiz()">×</button>
+      </div>
+      <div class="modal-body" id="fullQuizBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const prepositions = [
+      {
+        word:"in",
+        ar:"في / داخل",
+        color:"#0ea5e9",
+        category:"مكان وزمان",
+        rule:"نستخدم <strong>in</strong> مع الأماكن الواسعة أو المغلقة، ومع الأشهر والسنوات والفصول.",
+        examples:[
+          ["I live in Riyadh.","أنا أعيش في الرياض."],
+          ["The book is in the bag.","الكتاب داخل الحقيبة."],
+          ["We travel in summer.","نسافر في الصيف."]
+        ],
+        tips:["تأتي مع: cities, countries, rooms.","تستخدم مع: months, years, seasons."],
+        quiz:[
+          {q:"The cat is ___ the box.", a:"in", choices:["in","on","at"]},
+          {q:"We study ___ 2026.", a:"in", choices:["at","on","in"]}
+        ]
+      },
+      {
+        word:"on",
+        ar:"على / في",
+        color:"#78be20",
+        category:"مكان وزمان",
+        rule:"نستخدم <strong>on</strong> عندما يكون الشيء على سطح، ومع أيام الأسبوع والتواريخ.",
+        examples:[
+          ["The cup is on the table.","الكوب على الطاولة."],
+          ["I have English on Monday.","لديّ إنجليزي يوم الاثنين."],
+          ["Her birthday is on July 5.","عيد ميلادها في 5 يوليو."]
+        ],
+        tips:["تأتي مع الأسطح: on the wall / on the desk.","تأتي مع الأيام والتواريخ."],
+        quiz:[
+          {q:"The picture is ___ the wall.", a:"on", choices:["in","on","at"]},
+          {q:"The test is ___ Sunday.", a:"on", choices:["on","in","under"]}
+        ]
+      },
+      {
+        word:"at",
+        ar:"عند / في",
+        color:"#f59e0b",
+        category:"مكان وزمان",
+        rule:"نستخدم <strong>at</strong> مع الوقت المحدد، ومع مكان محدد كنقطة معينة.",
+        examples:[
+          ["I go to bed at 10 o'clock.","أذهب إلى النوم الساعة العاشرة."],
+          ["Meet me at the door.","قابليني عند الباب."],
+          ["She is at school.","هي في المدرسة."]
+        ],
+        tips:["تستخدم مع الوقت المحدد: at 7:00.","تستخدم مع نقطة مكان محددة: at the gate."],
+        quiz:[
+          {q:"I go to bed ___ 10 o'clock.", a:"at", choices:["at","in","on"]},
+          {q:"Wait for me ___ the bus stop.", a:"at", choices:["under","at","during"]}
+        ]
+      },
+      {
+        word:"under",
+        ar:"تحت",
+        color:"#2563eb",
+        category:"مكان",
+        rule:"نستخدم <strong>under</strong> عندما يكون الشيء أسفل شيء آخر.",
+        examples:[
+          ["The cat is under the chair.","القطة تحت الكرسي."],
+          ["My shoes are under the bed.","حذائي تحت السرير."],
+          ["The bag is under the desk.","الحقيبة تحت المكتب."]
+        ],
+        tips:["عكسها الأقرب حسب السياق: above / over / on top of.","تدل على مكان منخفض أسفل شيء آخر."],
+        quiz:[
+          {q:"The ball is ___ the table.", a:"under", choices:["under","on","to"]},
+          {q:"My pencil is ___ the chair.", a:"under", choices:["from","under","about"]}
+        ]
+      },
+      {
+        word:"above",
+        ar:"فوق / أعلى من",
+        color:"#7c3aed",
+        category:"مكان",
+        rule:"نستخدم <strong>above</strong> عندما يكون الشيء أعلى من شيء آخر غالبًا دون لمس.",
+        examples:[
+          ["The clock is above the board.","الساعة فوق السبورة."],
+          ["The picture is above the sofa.","الصورة فوق الأريكة."],
+          ["The plane is above the clouds.","الطائرة فوق السحب."]
+        ],
+        tips:["غالبًا تعني أعلى من دون لمس.","تستخدم للموقع الأعلى أو المستوى الأعلى."],
+        quiz:[
+          {q:"The clock is ___ the door.", a:"above", choices:["above","into","with"]},
+          {q:"The plane is ___ the clouds.", a:"above", choices:["above","under","for"]}
+        ]
+      },
+      {
+        word:"over",
+        ar:"فوق / عبر",
+        color:"#9333ea",
+        category:"مكان وحركة",
+        rule:"نستخدم <strong>over</strong> بمعنى فوق، وقد تدل على حركة من فوق شيء أو تغطية شيء.",
+        examples:[
+          ["The bird flew over the house.","طار الطائر فوق المنزل."],
+          ["Put a blanket over the baby.","ضعي بطانية فوق الطفل."],
+          ["There is a bridge over the river.","يوجد جسر فوق النهر."]
+        ],
+        tips:["تستخدم كثيرًا مع الحركة: flew over.","قد تعني التغطية: a blanket over the bed."],
+        quiz:[
+          {q:"The bird flew ___ the tree.", a:"over", choices:["over","in","after"]},
+          {q:"Put the cover ___ the box.", a:"over", choices:["to","over","from"]}
+        ]
+      },
+      {
+        word:"below",
+        ar:"أسفل من",
+        color:"#0f766e",
+        category:"مكان",
+        rule:"نستخدم <strong>below</strong> عندما يكون الشيء في مستوى أقل من شيء آخر.",
+        examples:[
+          ["The temperature is below zero.","درجة الحرارة أقل من الصفر."],
+          ["Write your name below the line.","اكتبي اسمك أسفل السطر."],
+          ["The valley is below the mountain.","الوادي أسفل الجبل."]
+        ],
+        tips:["تدل على مستوى أقل.","ليست دائمًا تحت مباشرة مثل under."],
+        quiz:[
+          {q:"Write the answer ___ the line.", a:"below", choices:["below","on","into"]},
+          {q:"The village is ___ the mountain.", a:"below", choices:["below","with","at"]}
+        ]
+      },
+      {
+        word:"between",
+        ar:"بين شيئين أو أكثر محددين",
+        color:"#14b8a6",
+        category:"مكان",
+        rule:"نستخدم <strong>between</strong> عندما يكون الشيء بين شيئين أو أشياء محددة ومنفصلة.",
+        examples:[
+          ["The school is between the bank and the park.","المدرسة بين البنك والحديقة."],
+          ["The ball is between two boxes.","الكرة بين صندوقين."],
+          ["She sat between Sara and Mona.","جلست بين سارة ومنى."]
+        ],
+        tips:["تستخدم مع أشياء محددة.","ليست فقط لشيئين دائمًا، بل قد تأتي مع أشياء محددة ومنفصلة."],
+        quiz:[
+          {q:"The cat is ___ two chairs.", a:"between", choices:["between","among","on"]},
+          {q:"She sat ___ Ali and Omar.", a:"between", choices:["to","between","during"]}
+        ]
+      },
+      {
+        word:"among",
+        ar:"وسط / بين مجموعة",
+        color:"#0891b2",
+        category:"مكان",
+        rule:"نستخدم <strong>among</strong> عندما يكون الشيء وسط مجموعة غير محددة أو بين عدد كبير.",
+        examples:[
+          ["The teacher walked among the students.","سارت المعلمة وسط الطلاب."],
+          ["There is a red flower among the white flowers.","هناك زهرة حمراء وسط الزهور البيضاء."],
+          ["He felt happy among his friends.","شعر بالسعادة بين أصدقائه."]
+        ],
+        tips:["تأتي مع مجموعة.","نفرق بينها وبين between: between لأشياء محددة، among وسط مجموعة."],
+        quiz:[
+          {q:"The bird is ___ the trees.", a:"among", choices:["among","between","at"]},
+          {q:"She was sitting ___ her friends.", a:"among", choices:["among","into","under"]}
+        ]
+      },
+      {
+        word:"next to",
+        ar:"بجانب / ملاصق لـ",
+        color:"#22c55e",
+        category:"مكان",
+        rule:"نستخدم <strong>next to</strong> عندما يكون الشيء بجانب شيء آخر مباشرة أو قريبًا جدًا منه.",
+        examples:[
+          ["The library is next to the school.","المكتبة بجانب المدرسة."],
+          ["Sit next to me.","اجلسي بجانبي."],
+          ["The pencil is next to the book.","القلم بجانب الكتاب."]
+        ],
+        tips:["تعني بجانب بشكل قريب جدًا.","تشبه beside في كثير من الجمل."],
+        quiz:[
+          {q:"The shop is ___ the bank.", a:"next to", choices:["next to","out of","during"]},
+          {q:"Sit ___ your friend.", a:"next to", choices:["before","next to","from"]}
+        ]
+      },
+      {
+        word:"beside",
+        ar:"بجانب",
+        color:"#65a30d",
+        category:"مكان",
+        rule:"نستخدم <strong>beside</strong> بمعنى بجانب.",
+        examples:[
+          ["The bag is beside the chair.","الحقيبة بجانب الكرسي."],
+          ["She stood beside her mother.","وقفت بجانب والدتها."],
+          ["The lamp is beside the bed.","المصباح بجانب السرير."]
+        ],
+        tips:["معناها قريب من next to.","تستخدم غالبًا في اللغة الرسمية أكثر قليلًا."],
+        quiz:[
+          {q:"The lamp is ___ the bed.", a:"beside", choices:["beside","into","about"]},
+          {q:"He stood ___ his brother.", a:"beside", choices:["beside","during","off"]}
+        ]
+      },
+      {
+        word:"near",
+        ar:"قريب من",
+        color:"#84cc16",
+        category:"مكان",
+        rule:"نستخدم <strong>near</strong> عندما يكون الشيء قريبًا من شيء آخر، وليس بالضرورة ملاصقًا له.",
+        examples:[
+          ["My house is near the school.","بيتي قريب من المدرسة."],
+          ["The park is near the mosque.","الحديقة قريبة من المسجد."],
+          ["She lives near the sea.","هي تعيش قرب البحر."]
+        ],
+        tips:["تعني قريب من.","ليست ملاصقة دائمًا مثل next to."],
+        quiz:[
+          {q:"The hospital is ___ my house.", a:"near", choices:["near","into","by"]},
+          {q:"We live ___ the school.", a:"near", choices:["near","under","out of"]}
+        ]
+      },
+      {
+        word:"opposite",
+        ar:"مقابل",
+        color:"#15803d",
+        category:"مكان",
+        rule:"نستخدم <strong>opposite</strong> عندما يكون الشيء في الجهة المقابلة لشيء آخر.",
+        examples:[
+          ["The bank is opposite the school.","البنك مقابل المدرسة."],
+          ["She sat opposite me.","جلست مقابلي."],
+          ["The shop is opposite the park.","المحل مقابل الحديقة."]
+        ],
+        tips:["تعني في الجهة المقابلة.","تشبه across from في الإنجليزية الأمريكية."],
+        quiz:[
+          {q:"The bank is ___ the school.", a:"opposite", choices:["opposite","in","for"]},
+          {q:"She sat ___ her teacher.", a:"opposite", choices:["off","opposite","during"]}
+        ]
+      },
+      {
+        word:"behind",
+        ar:"خلف",
+        color:"#06b6d4",
+        category:"مكان",
+        rule:"نستخدم <strong>behind</strong> عندما يكون الشيء في الخلف.",
+        examples:[
+          ["The garden is behind the house.","الحديقة خلف المنزل."],
+          ["The boy is behind the door.","الولد خلف الباب."],
+          ["The car is behind the bus.","السيارة خلف الحافلة."]
+        ],
+        tips:["عكسها: in front of.","تدل على مكان في الخلف."],
+        quiz:[
+          {q:"The boy is ___ the tree.", a:"behind", choices:["behind","on","to"]},
+          {q:"The car is ___ the bus.", a:"behind", choices:["behind","about","with"]}
+        ]
+      },
+      {
+        word:"in front of",
+        ar:"أمام",
+        color:"#0284c7",
+        category:"مكان",
+        rule:"نستخدم <strong>in front of</strong> عندما يكون الشيء أمام شيء آخر.",
+        examples:[
+          ["The teacher is in front of the class.","المعلمة أمام الصف."],
+          ["The car is in front of the house.","السيارة أمام المنزل."],
+          ["Stand in front of the board.","قفي أمام السبورة."]
+        ],
+        tips:["عكسها: behind.","تتكون من ثلاث كلمات."],
+        quiz:[
+          {q:"The teacher is ___ the students.", a:"in front of", choices:["in front of","during","from"]},
+          {q:"The car is ___ the house.", a:"in front of", choices:["with","in front of","into"]}
+        ]
+      },
+      {
+        word:"from",
+        ar:"من",
+        color:"#f97316",
+        category:"مصدر وحركة",
+        rule:"نستخدم <strong>from</strong> للدلالة على المصدر أو نقطة البداية.",
+        examples:[
+          ["I am from Saudi Arabia.","أنا من السعودية."],
+          ["She came from school.","جاءت من المدرسة."],
+          ["This gift is from my friend.","هذه الهدية من صديقتي."]
+        ],
+        tips:["تدل على المصدر أو البداية.","غالبًا تأتي مع to: from ... to ..."],
+        quiz:[
+          {q:"I am ___ Jazan.", a:"from", choices:["from","to","in"]},
+          {q:"This letter is ___ my teacher.", a:"from", choices:["from","on","under"]}
+        ]
+      },
+      {
+        word:"to",
+        ar:"إلى",
+        color:"#ea580c",
+        category:"اتجاه",
+        rule:"نستخدم <strong>to</strong> للدلالة على الاتجاه أو الوصول إلى مكان.",
+        examples:[
+          ["I go to school.","أذهب إلى المدرسة."],
+          ["She gave the book to Sara.","أعطت الكتاب لسارة."],
+          ["We traveled to Abha.","سافرنا إلى أبها."]
+        ],
+        tips:["تدل على الاتجاه أو الهدف.","بعد go غالبًا نستخدم to: go to school."],
+        quiz:[
+          {q:"I go ___ school every day.", a:"to", choices:["to","from","under"]},
+          {q:"She gave a pen ___ Mona.", a:"to", choices:["to","in","before"]}
+        ]
+      },
+      {
+        word:"into",
+        ar:"إلى داخل",
+        color:"#dc2626",
+        category:"حركة",
+        rule:"نستخدم <strong>into</strong> عندما يتحرك الشيء من الخارج إلى الداخل.",
+        examples:[
+          ["She went into the room.","دخلت إلى الغرفة."],
+          ["Put the toys into the box.","ضعي الألعاب داخل الصندوق."],
+          ["The cat jumped into the basket.","قفزت القطة داخل السلة."]
+        ],
+        tips:["تدل على حركة إلى الداخل.","نفرق بينها وبين in: in مكان، into حركة إلى الداخل."],
+        quiz:[
+          {q:"The cat jumped ___ the box.", a:"into", choices:["into","in","on"]},
+          {q:"She walked ___ the classroom.", a:"into", choices:["by","into","during"]}
+        ]
+      },
+      {
+        word:"out of",
+        ar:"إلى خارج / من داخل",
+        color:"#b91c1c",
+        category:"حركة",
+        rule:"نستخدم <strong>out of</strong> عندما يتحرك الشيء من الداخل إلى الخارج.",
+        examples:[
+          ["He came out of the room.","خرج من الغرفة."],
+          ["Take the book out of the bag.","أخرجي الكتاب من الحقيبة."],
+          ["The bird flew out of the cage.","طار الطائر خارج القفص."]
+        ],
+        tips:["عكس into.","تتكون من كلمتين."],
+        quiz:[
+          {q:"The bird flew ___ the cage.", a:"out of", choices:["out of","into","on"]},
+          {q:"Take your pencil ___ the bag.", a:"out of", choices:["for","out of","about"]}
+        ]
+      },
+      {
+        word:"onto",
+        ar:"إلى أعلى سطح",
+        color:"#be123c",
+        category:"حركة",
+        rule:"نستخدم <strong>onto</strong> عندما يتحرك الشيء إلى سطح شيء آخر.",
+        examples:[
+          ["The cat jumped onto the table.","قفزت القطة إلى أعلى الطاولة."],
+          ["Put the bag onto the chair.","ضعي الحقيبة على الكرسي."],
+          ["He climbed onto the bus.","صعد إلى الحافلة."]
+        ],
+        tips:["تدل على حركة إلى سطح.","نفرق بينها وبين on: on مكان، onto حركة إلى السطح."],
+        quiz:[
+          {q:"The cat jumped ___ the sofa.", a:"onto", choices:["onto","on","in"]},
+          {q:"He climbed ___ the chair.", a:"onto", choices:["before","onto","about"]}
+        ]
+      },
+      {
+        word:"off",
+        ar:"من على / بعيدًا عن",
+        color:"#e11d48",
+        category:"حركة",
+        rule:"نستخدم <strong>off</strong> للدلالة على الابتعاد عن سطح أو النزول من شيء.",
+        examples:[
+          ["The book fell off the table.","سقط الكتاب من على الطاولة."],
+          ["Take your shoes off.","اخلعي حذاءك."],
+          ["He got off the bus.","نزل من الحافلة."]
+        ],
+        tips:["عكسها غالبًا on / onto.","تستخدم مع get off / take off / fall off."],
+        quiz:[
+          {q:"The cup fell ___ the table.", a:"off", choices:["off","on","in"]},
+          {q:"He got ___ the bus.", a:"off", choices:["off","to","during"]}
+        ]
+      },
+      {
+        word:"across",
+        ar:"عبر / إلى الجهة الأخرى",
+        color:"#c026d3",
+        category:"حركة ومكان",
+        rule:"نستخدم <strong>across</strong> عند الحركة من جانب إلى الجانب الآخر.",
+        examples:[
+          ["She walked across the street.","مشَت عبر الشارع."],
+          ["The bank is across the road.","البنك في الجهة الأخرى من الطريق."],
+          ["We swam across the river.","سبحنا عبر النهر."]
+        ],
+        tips:["تدل على العبور من جانب لآخر.","across from تعني مقابل."],
+        quiz:[
+          {q:"She walked ___ the street.", a:"across", choices:["across","into","with"]},
+          {q:"The shop is ___ the road.", a:"across", choices:["across","under","for"]}
+        ]
+      },
+      {
+        word:"through",
+        ar:"خلال / عبر من الداخل",
+        color:"#a21caf",
+        category:"حركة",
+        rule:"نستخدم <strong>through</strong> عند الحركة داخل شيء أو من خلاله.",
+        examples:[
+          ["We walked through the park.","مشينا عبر الحديقة."],
+          ["The light came through the window.","دخل الضوء من خلال النافذة."],
+          ["The train went through the tunnel.","مر القطار عبر النفق."]
+        ],
+        tips:["تدل على المرور داخل شيء.","نفرق بينها وبين across: across فوق/على مساحة، through من داخل."],
+        quiz:[
+          {q:"The train went ___ the tunnel.", a:"through", choices:["through","across","on"]},
+          {q:"The light came ___ the window.", a:"through", choices:["through","into","by"]}
+        ]
+      },
+      {
+        word:"along",
+        ar:"على امتداد",
+        color:"#7e22ce",
+        category:"حركة",
+        rule:"نستخدم <strong>along</strong> عندما نتحرك على امتداد طريق أو نهر أو شارع.",
+        examples:[
+          ["We walked along the beach.","مشينا على امتداد الشاطئ."],
+          ["There are trees along the road.","توجد أشجار على امتداد الطريق."],
+          ["She ran along the river.","ركضت على امتداد النهر."]
+        ],
+        tips:["تستخدم مع الطريق والشاطئ والنهر.","تعني السير بمحاذاة أو على امتداد شيء."],
+        quiz:[
+          {q:"We walked ___ the road.", a:"along", choices:["along","into","under"]},
+          {q:"There are flowers ___ the path.", a:"along", choices:["along","during","from"]}
+        ]
+      },
+      {
+        word:"around",
+        ar:"حول / في أنحاء",
+        color:"#6d28d9",
+        category:"مكان وحركة",
+        rule:"نستخدم <strong>around</strong> للدلالة على الحركة أو الوجود حول شيء.",
+        examples:[
+          ["The children ran around the garden.","ركض الأطفال حول الحديقة."],
+          ["There are chairs around the table.","توجد كراسٍ حول الطاولة."],
+          ["We looked around the room.","نظرنا حول الغرفة."]
+        ],
+        tips:["تعني حول الشيء.","قد تعني أيضًا في أنحاء المكان."],
+        quiz:[
+          {q:"The children ran ___ the tree.", a:"around", choices:["around","to","in"]},
+          {q:"There are seats ___ the table.", a:"around", choices:["during","around","off"]}
+        ]
+      },
+      {
+        word:"past",
+        ar:"بعد / متجاوزًا",
+        color:"#4338ca",
+        category:"حركة وزمان",
+        rule:"نستخدم <strong>past</strong> للحركة بجانب شيء وتجاوزه، وتستخدم أيضًا مع الوقت بمعنى بعد.",
+        examples:[
+          ["She walked past the shop.","مشَت متجاوزة المحل."],
+          ["It is ten past five.","الساعة الخامسة وعشر دقائق."],
+          ["The bus went past the school.","مرت الحافلة بجانب المدرسة متجاوزة إياها."]
+        ],
+        tips:["في الحركة تعني تجاوز الشيء.","في الوقت تعني بعد الساعة."],
+        quiz:[
+          {q:"She walked ___ the house.", a:"past", choices:["past","into","with"]},
+          {q:"It is quarter ___ three.", a:"past", choices:["past","under","from"]}
+        ]
+      },
+      {
+        word:"toward",
+        ar:"نحو / باتجاه",
+        color:"#1d4ed8",
+        category:"اتجاه",
+        rule:"نستخدم <strong>toward</strong> أو <strong>towards</strong> بمعنى باتجاه.",
+        examples:[
+          ["She walked toward the door.","مشَت باتجاه الباب."],
+          ["The car moved toward the city.","تحركت السيارة باتجاه المدينة."],
+          ["He ran toward his father.","ركض باتجاه والده."]
+        ],
+        tips:["toward و towards كلاهما صحيح.","تدل على الاتجاه وليس الوصول بالضرورة."],
+        quiz:[
+          {q:"He ran ___ the door.", a:"toward", choices:["toward","from","under"]},
+          {q:"The bird flew ___ the tree.", a:"toward", choices:["toward","during","about"]}
+        ]
+      },
+      {
+        word:"by",
+        ar:"بواسطة / بجانب / بحلول",
+        color:"#059669",
+        category:"وسيلة وزمان ومكان",
+        rule:"نستخدم <strong>by</strong> بمعنى بواسطة، أو بجانب، أو بحلول وقت محدد.",
+        examples:[
+          ["I go to school by bus.","أذهب إلى المدرسة بالحافلة."],
+          ["The house is by the river.","البيت بجانب النهر."],
+          ["Finish it by Friday.","أنهِه بحلول يوم الجمعة."]
+        ],
+        tips:["by bus = بالحافلة.","by Friday = بحلول الجمعة / في موعد لا يتجاوز الجمعة."],
+        quiz:[
+          {q:"I travel ___ plane.", a:"by", choices:["by","with","on"]},
+          {q:"Finish the homework ___ Monday.", a:"by", choices:["by","during","in"]}
+        ]
+      },
+      {
+        word:"with",
+        ar:"مع / بواسطة",
+        color:"#10b981",
+        category:"مصاحبة وأداة",
+        rule:"نستخدم <strong>with</strong> بمعنى مع شخص، أو باستخدام أداة.",
+        examples:[
+          ["I play with my sister.","ألعب مع أختي."],
+          ["She writes with a pencil.","هي تكتب بقلم رصاص."],
+          ["He came with his father.","جاء مع والده."]
+        ],
+        tips:["تدل على المصاحبة: with my friend.","وتدل على الأداة: with a pen."],
+        quiz:[
+          {q:"I write ___ a pen.", a:"with", choices:["with","by","for"]},
+          {q:"She plays ___ her friend.", a:"with", choices:["from","with","before"]}
+        ]
+      },
+      {
+        word:"without",
+        ar:"بدون",
+        color:"#047857",
+        category:"مصاحبة",
+        rule:"نستخدم <strong>without</strong> عندما يحدث الشيء بدون شيء أو بدون شخص.",
+        examples:[
+          ["I cannot write without a pen.","لا أستطيع الكتابة بدون قلم."],
+          ["She went to school without her bag.","ذهبت إلى المدرسة بدون حقيبتها."],
+          ["Do not leave without permission.","لا تغادري بدون إذن."]
+        ],
+        tips:["عكس with.","تدل على غياب الشيء أو الشخص."],
+        quiz:[
+          {q:"I cannot read ___ glasses.", a:"without", choices:["without","with","by"]},
+          {q:"Do not go ___ permission.", a:"without", choices:["without","during","to"]}
+        ]
+      },
+      {
+        word:"for",
+        ar:"لـ / من أجل / لمدة",
+        color:"#16a34a",
+        category:"هدف ومدة",
+        rule:"نستخدم <strong>for</strong> للهدف أو المستفيد، وتستخدم أيضًا مع مدة زمنية.",
+        examples:[
+          ["This gift is for you.","هذه الهدية لك."],
+          ["I studied for two hours.","درست لمدة ساعتين."],
+          ["We work for our future.","نعمل من أجل مستقبلنا."]
+        ],
+        tips:["for you = لك.","for two hours = لمدة ساعتين."],
+        quiz:[
+          {q:"This flower is ___ you.", a:"for", choices:["for","to","on"]},
+          {q:"I waited ___ ten minutes.", a:"for", choices:["for","since","at"]}
+        ]
+      },
+      {
+        word:"about",
+        ar:"عن / حول",
+        color:"#0d9488",
+        category:"موضوع",
+        rule:"نستخدم <strong>about</strong> عند الحديث عن موضوع ما.",
+        examples:[
+          ["This story is about animals.","هذه القصة عن الحيوانات."],
+          ["We talk about English.","نتحدث عن اللغة الإنجليزية."],
+          ["The lesson is about prepositions.","الدرس عن حروف الجر."]
+        ],
+        tips:["تستخدم مع talk / read / write.","تعني موضوع الكلام."],
+        quiz:[
+          {q:"The book is ___ space.", a:"about", choices:["about","in","to"]},
+          {q:"We talked ___ the lesson.", a:"about", choices:["from","about","under"]}
+        ]
+      },
+      {
+        word:"of",
+        ar:"من / لـ / خاص بـ",
+        color:"#475569",
+        category:"ملكية وعلاقة",
+        rule:"نستخدم <strong>of</strong> للدلالة على العلاقة أو الملكية أو جزء من شيء.",
+        examples:[
+          ["The door of the room is open.","باب الغرفة مفتوح."],
+          ["A glass of water, please.","كوب من الماء من فضلك."],
+          ["The color of the car is red.","لون السيارة أحمر."]
+        ],
+        tips:["تدل على علاقة بين شيئين.","تأتي كثيرًا مع: a cup of, a piece of, the name of."],
+        quiz:[
+          {q:"A cup ___ tea, please.", a:"of", choices:["of","for","to"]},
+          {q:"The name ___ the book is clear.", a:"of", choices:["of","in","at"]}
+        ]
+      },
+      {
+        word:"because of",
+        ar:"بسبب",
+        color:"#64748b",
+        category:"سبب",
+        rule:"نستخدم <strong>because of</strong> قبل اسم أو عبارة اسمية للدلالة على السبب.",
+        examples:[
+          ["We stayed home because of the rain.","بقينا في المنزل بسبب المطر."],
+          ["She was late because of the traffic.","تأخرت بسبب الزحام."],
+          ["The game stopped because of the weather.","توقفت اللعبة بسبب الطقس."]
+        ],
+        tips:["بعدها يأتي اسم غالبًا: because of the rain.","نفرق بينها وبين because التي يأتي بعدها جملة."],
+        quiz:[
+          {q:"We stayed inside ___ the rain.", a:"because of", choices:["because of","with","to"]},
+          {q:"He was tired ___ the long trip.", a:"because of", choices:["because of","under","on"]}
+        ]
+      },
+      {
+        word:"instead of",
+        ar:"بدلًا من",
+        color:"#334155",
+        category:"استبدال",
+        rule:"نستخدم <strong>instead of</strong> عندما نستبدل شيئًا بشيء آخر.",
+        examples:[
+          ["I drank water instead of juice.","شربت ماءً بدلًا من العصير."],
+          ["She walked instead of taking the bus.","مشَت بدلًا من ركوب الحافلة."],
+          ["Use a pencil instead of a pen.","استخدمي قلم رصاص بدلًا من قلم حبر."]
+        ],
+        tips:["تعني اختيار شيء مكان شيء آخر.","بعدها يأتي اسم أو فعل ing."],
+        quiz:[
+          {q:"I ate an apple ___ cake.", a:"instead of", choices:["instead of","because of","during"]},
+          {q:"Use a pencil ___ a pen.", a:"instead of", choices:["instead of","to","from"]}
+        ]
+      },
+      {
+        word:"before",
+        ar:"قبل",
+        color:"#d97706",
+        category:"زمان وترتيب",
+        rule:"نستخدم <strong>before</strong> عندما يحدث شيء قبل شيء آخر.",
+        examples:[
+          ["Wash your hands before eating.","اغسلي يديك قبل الأكل."],
+          ["I wake up before sunrise.","أستيقظ قبل شروق الشمس."],
+          ["Read the question before answering.","اقرئي السؤال قبل الإجابة."]
+        ],
+        tips:["عكسها after.","تدل على ترتيب زمني."],
+        quiz:[
+          {q:"Brush your teeth ___ bed.", a:"before", choices:["before","after","during"]},
+          {q:"Read carefully ___ answering.", a:"before", choices:["before","in","with"]}
+        ]
+      },
+      {
+        word:"after",
+        ar:"بعد",
+        color:"#fb923c",
+        category:"زمان وترتيب",
+        rule:"نستخدم <strong>after</strong> عندما يحدث شيء بعد شيء آخر.",
+        examples:[
+          ["I play after school.","ألعب بعد المدرسة."],
+          ["We eat lunch after the lesson.","نتناول الغداء بعد الدرس."],
+          ["She sleeps after reading.","تنام بعد القراءة."]
+        ],
+        tips:["عكسها before.","تدل على شيء يحدث لاحقًا."],
+        quiz:[
+          {q:"I go home ___ school.", a:"after", choices:["after","before","to"]},
+          {q:"We prayed ___ the lesson.", a:"after", choices:["after","from","under"]}
+        ]
+      },
+      {
+        word:"during",
+        ar:"أثناء / خلال",
+        color:"#475569",
+        category:"زمان",
+        rule:"نستخدم <strong>during</strong> عندما يحدث الشيء أثناء فترة أو حدث.",
+        examples:[
+          ["Do not talk during the test.","لا تتحدثي أثناء الاختبار."],
+          ["I read during the break.","أقرأ خلال الفسحة."],
+          ["She slept during the movie.","نامت أثناء الفيلم."]
+        ],
+        tips:["تأتي غالبًا قبل اسم فترة أو حدث.","مثل: during class / during Ramadan."],
+        quiz:[
+          {q:"Be quiet ___ the test.", a:"during", choices:["during","to","with"]},
+          {q:"I saw her ___ the break.", a:"during", choices:["for","during","at"]}
+        ]
+      },
+      {
+        word:"until",
+        ar:"حتى",
+        color:"#1e293b",
+        category:"زمان",
+        rule:"نستخدم <strong>until</strong> للدلالة على استمرار شيء إلى وقت معين ثم يتوقف أو ينتهي.",
+        examples:[
+          ["Wait until I come back.","انتظري حتى أعود."],
+          ["The library is open until 5 o'clock.","المكتبة مفتوحة حتى الساعة الخامسة."],
+          ["Study until you understand.","ادرسي حتى تفهمي."]
+        ],
+        tips:["تعني حتى وقت معين.","تستخدم مع نهاية الفترة الزمنية."],
+        quiz:[
+          {q:"Wait here ___ I return.", a:"until", choices:["until","since","for"]},
+          {q:"The shop is open ___ 9 p.m.", a:"until", choices:["until","during","about"]}
+        ]
+      },
+      {
+        word:"since",
+        ar:"منذ",
+        color:"#0f172a",
+        category:"زمان",
+        rule:"نستخدم <strong>since</strong> للدلالة على نقطة بداية في الماضي مستمرة إلى الآن غالبًا.",
+        examples:[
+          ["I have lived here since 2020.","أعيش هنا منذ عام 2020."],
+          ["She has studied English since Monday.","هي تدرس الإنجليزية منذ يوم الاثنين."],
+          ["We have been friends since childhood.","نحن أصدقاء منذ الطفولة."]
+        ],
+        tips:["since تأتي مع نقطة بداية: since Monday / since 2020.","for تأتي مع مدة: for two years."],
+        quiz:[
+          {q:"I have lived here ___ 2020.", a:"since", choices:["since","for","during"]},
+          {q:"She has been here ___ morning.", a:"since", choices:["since","by","to"]}
+        ]
+      }
+    ];
+
+    let activeIndex = 0;
+
+    function scrollToLessons(){
+      document.getElementById("lessons").scrollIntoView({behavior:"smooth"});
+    }
+
+    function renderTabs(){
+      const list = document.getElementById("prepList");
+      const search = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = prepositions
+        .map((p,i)=>({...p,index:i}))
+        .filter(p =>
+          p.word.toLowerCase().includes(search) ||
+          p.ar.includes(search) ||
+          p.category.includes(search)
+        );
+
+      list.innerHTML = filtered.map(p=>`
+        <button class="prep-tab ${p.index===activeIndex ? "active" : ""}"
+          style="--tabColor:${p.color}"
+          onclick="selectPrep(${p.index})">
+          <span dir="ltr">${p.word}</span>
+          <small>${p.ar}</small>
+        </button>
+      `).join("");
+
+      if(filtered.length === 0){
+        list.innerHTML = `<div class="tip">لم يتم العثور على حرف جر بهذا الاسم.</div>`;
+      }
+    }
+
+    function selectPrep(index){
+      activeIndex = index;
+      renderTabs();
+      renderLesson();
+      scrollToLessons();
+    }
+
+    function renderLesson(){
+      const p = prepositions[activeIndex];
+      const card = document.getElementById("lessonCard");
+      card.style.setProperty("--activeColor",p.color);
+
+      card.innerHTML = `
+        <div class="lesson-head">
+          <div>
+            <div class="meaning">${p.ar}</div>
+            <p style="margin:10px 0 0;line-height:1.8;opacity:.95">
+              النوع: ${p.category} — اضغطي على زر الاستماع لقراءة الأمثلة باللغة الإنجليزية.
+            </p>
+          </div>
+          <h2>${p.word}</h2>
+        </div>
+
+        <div class="lesson-body">
+          <div>
+            <h3 class="section-title">القاعدة</h3>
+            <div class="rule">${p.rule}</div>
+          </div>
+
+          <div>
+            <h3 class="section-title">أمثلة</h3>
+            <div class="examples">
+              ${p.examples.map(ex=>`
+                <div class="example">
+                  <div class="example-en">${ex[0]}</div>
+                  <div class="example-ar">${ex[1]}</div>
+                  <button class="speak" onclick="speakEnglish('${escapeText(ex[0])}')">استماع</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-title">تنبيهات مهمة</h3>
+            <div class="tips">
+              ${p.tips.map(t=>`<div class="tip">${t}</div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <h3 class="section-title">تدريب سريع على ${p.word}</h3>
+          ${p.quiz.map((q,qi)=>`
+            <div class="quiz-question" id="mini-q-${qi}">
+              <h4>${q.q}</h4>
+              <div class="answers">
+                ${q.choices.map(choice=>`
+                  <button class="answer-btn" onclick="checkMini(${qi}, '${escapeText(choice)}', this)">
+                    ${choice}
+                  </button>
+                `).join("")}
+              </div>
+              <div class="result-text" id="mini-result-${qi}"></div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function checkMini(questionIndex, choice, btn){
+      const p = prepositions[activeIndex];
+      const question = p.quiz[questionIndex];
+      const parent = document.getElementById(`mini-q-${questionIndex}`);
+      const result = document.getElementById(`mini-result-${questionIndex}`);
+      const buttons = parent.querySelectorAll(".answer-btn");
+
+      buttons.forEach(b=>{
+        b.disabled = true;
+        if(b.textContent.trim() === question.a){
+          b.classList.add("correct");
+        }
+      });
+
+      if(choice === question.a){
+        btn.classList.add("correct");
+        result.style.color = "#166534";
+        result.textContent = "إجابة صحيحة، أحسنتِ.";
+      }else{
+        btn.classList.add("wrong");
+        result.style.color = "#991b1b";
+        result.textContent = `الإجابة الصحيحة هي: ${question.a}`;
+      }
+    }
+
+    function openFullQuiz(){
+      const modal = document.getElementById("fullQuizModal");
+      const body = document.getElementById("fullQuizBody");
+
+      const questions = prepositions.flatMap((p,pi)=>
+        p.quiz.slice(0,1).map((q,qi)=>({
+          ...q,
+          prep:p.word,
+          id:`full-${pi}-${qi}`
+        }))
+      );
+
+      body.innerHTML = `
+        <p style="margin-top:0;line-height:1.9;font-weight:900;color:#334155">
+          اختاري الإجابة الصحيحة لكل سؤال، ثم اضغطي على زر التصحيح في الأسفل.
+        </p>
+
+        ${questions.map((q,index)=>`
+          <div class="quiz-question">
+            <h4>${index + 1}. ${q.q}</h4>
+            <div class="answers">
+              ${q.choices.map(choice=>`
+                <label class="answer-btn" style="display:block;text-align:center">
+                  <input type="radio" name="${q.id}" value="${choice}" style="margin-left:8px">
+                  ${choice}
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
+
+        <button class="btn secondary" onclick="submitFullQuiz()">تصحيح الاختبار</button>
+        <div id="fullQuizResult"></div>
+      `;
+
+      modal.classList.add("show");
+    }
+
+    function submitFullQuiz(){
+      const questions = prepositions.flatMap((p,pi)=>
+        p.quiz.slice(0,1).map((q,qi)=>({
+          ...q,
+          prep:p.word,
+          id:`full-${pi}-${qi}`
+        }))
+      );
+
+      let score = 0;
+      let details = "";
+
+      questions.forEach((q,index)=>{
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        const value = selected ? selected.value : "";
+        const isCorrect = value === q.a;
+
+        if(isCorrect) score++;
+
+        details += `
+          <div style="padding:10px 0;border-bottom:1px solid rgba(11,37,69,.08);line-height:1.8">
+            <strong>${index + 1}.</strong>
+            ${isCorrect ? "✅ صحيحة" : "❌ تحتاج مراجعة"}
+            <br>
+            <span dir="ltr">${q.q}</span>
+            <br>
+            الإجابة الصحيحة: <strong dir="ltr">${q.a}</strong>
+          </div>
+        `;
+      });
+
+      const percentage = Math.round((score / questions.length) * 100);
+      let message = "رائع جدًا، مستوى مميز.";
+      if(percentage < 60) message = "بداية جميلة، أعيدي المراجعة ثم حاولي مرة أخرى.";
+      else if(percentage < 85) message = "ممتاز، بقيت بعض الحروف تحتاج تثبيتًا.";
+
+      document.getElementById("fullQuizResult").innerHTML = `
+        <div class="score-card">
+          نتيجتك: ${score} من ${questions.length}
+          <br>
+          النسبة: ${percentage}%
+          <br>
+          ${message}
+        </div>
+        <div style="margin-top:16px">${details}</div>
+      `;
+    }
+
+    function closeFullQuiz(){
+      document.getElementById("fullQuizModal").classList.remove("show");
+    }
+
+    function speakEnglish(text){
+      stopSpeech();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.86;
+      utterance.pitch = 1;
+      speechSynthesis.speak(utterance);
+    }
+
+    function speakArabicIntro(){
+      stopSpeech();
+      const text = "مرحبًا بك في تطبيق حروف الجر في اللغة الإنجليزية. سنتعلم معًا معنى كل حرف جر، وطريقة استخدامه، مع أمثلة واضحة وتدريبات تفاعلية.";
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ar-SA";
+      utterance.rate = 0.88;
+      utterance.pitch = 1;
+      speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech(){
+      if("speechSynthesis" in window){
+        speechSynthesis.cancel();
+      }
+    }
+
+    function escapeText(text){
+      return String(text).replace(/'/g,"\\'");
+    }
+
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape") closeFullQuiz();
+    });
+
+    renderTabs();
+    renderLesson();
+  </script>
+</body>
+</html>
